@@ -1,0 +1,93 @@
+:root {
+  color-scheme: light;
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  --ink: #2a1e31;
+  --muted: #655c67;
+  --paper: #fffaf2;
+  --line: #d8cbb9;
+  --dark: #24192c;
+  --yellow: #f7b84c;
+  --green: #b9e2c6;
+  --wine: #7d3153;
+  background: #eee5d8;
+  color: var(--ink);
+}
+* {box-sizing: border-box}
+body {margin: 0}
+button, select, input {font: inherit; color: inherit}
+button, select {min-height: 40px; border: 1px solid var(--line); border-radius: 6px; padding: .42rem .65rem; background: var(--paper)}
+button {cursor: pointer; font-weight: 650}
+button:hover:not(:disabled) {background: #f9e3b9; border-color: #85603f}
+button:focus-visible, input:focus-visible, select:focus-visible {outline: 3px solid #a05a93; outline-offset: 2px}
+button:disabled {opacity: .5; cursor: default}
+button.primary {background: var(--yellow); border-color: #735225}
+.masthead {background: var(--dark); color: var(--paper); border-bottom: 5px solid var(--yellow)}
+.mast-inner {max-width: 1192px; margin: auto; padding: 1.55rem 1.4rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem}
+.masthead button {background: #36283a; color: var(--paper); border-color: #827181}
+.masthead button:hover {color: var(--dark)}
+.eyebrow {font: 700 .75rem 'Courier New', monospace; color: var(--green); margin: 0 0 .35rem; text-transform: uppercase; letter-spacing: .17em}
+h1 {font-size: clamp(2.6rem, 5vw, 4.1rem); line-height: .91; letter-spacing: -.065em; margin: 0; font-family: Georgia, serif; font-weight: normal}
+h2 {font-size: 1.12rem; margin: 0 0 .75rem}
+p {margin: 0}
+.shift-files, .receipt-files {display: flex; gap: .45rem; flex-wrap: wrap}
+main {max-width: 1192px; margin: auto; padding: 1.25rem 1.4rem 2.5rem}
+.ticket-bar {display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1.05rem; padding: .75rem .9rem; background: #f7eddb; border: 1px solid var(--line); border-radius: 8px}
+.ticket-bar label {margin-right: .55rem}
+#ticket-target {flex: 1; min-width: 11rem}
+#feedback {min-height: 2rem; display: flex; align-items: center; margin: .4rem 0; color: var(--muted)}
+#feedback[data-error='true'] {color: #8a2039; font-weight: 700}
+.workbench, .paperwork {display: grid; grid-template-columns: minmax(290px, 1.15fr) minmax(290px, 1fr); gap: 1rem}
+.right-stack {display: grid; gap: 1rem; align-content: start}
+.panel, .shaft-panel {padding: .95rem; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); min-width: 0}
+.shaft-panel {background: var(--dark); color: var(--paper); border-color: var(--dark)}
+.section-header {display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: .25rem .65rem}
+.section-header output, .note, .cargo-position, #proof-summary {font-size: .85rem; color: var(--muted)}
+.shaft-panel .section-header output {color: var(--green)}
+#shaft {display: grid; grid-template-columns: 2.3rem 1fr 1fr; position: relative; border: 1px solid #625268; margin: .15rem 0 .8rem; background: #1d1524; border-radius: 7px; overflow: hidden}
+.shaft-cell {height: 36px; display: grid; place-items: center; position: relative; isolation: isolate; margin: 0}
+.shaft-cell::before {content: ''; position: absolute; height: 100%; width: 62%; border-inline: 1px solid #514457; z-index: -1}
+.shaft-cell.platform {border-bottom: 1px solid #73667a}
+.shaft-level {display: grid; place-items: center; color: #d4c3d7; font: .78rem 'Courier New', monospace; border-right: 1px solid #514457}
+.shaft-level.platform {color: var(--yellow); border-bottom: 1px solid #73667a}
+.shaft-label {text-align: center; color: #d4c3d7; padding: .4rem 0; font: 700 .8rem 'Courier New', monospace; border-bottom: 1px solid #625268}
+.cabin {min-width: 60%; border-radius: 4px; text-align: center; color: #24192c; font-weight: 800; padding: .28rem .2rem; line-height: 1; background: var(--yellow); box-shadow: 0 2px 0 #806038; white-space: nowrap}
+.cabin.b {background: var(--green); box-shadow: 0 2px 0 #528664}
+.shaft-controls {display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: .45rem}
+.shaft-controls button {padding-inline: .26rem; color: var(--ink)}
+.meter {display: flex; align-items: center; gap: .9rem}
+#stored {color: var(--wine); font: 700 1.9rem Georgia, serif; white-space: nowrap}
+#cells {display: grid; flex: 1; grid-template-columns: repeat(6, 1fr); gap: .28rem}
+.charge {height: 20px; border-radius: 3px; background: #f0e6d9; border: 1px solid #c7b8aa}
+.charge.full {background: var(--wine); border-color: var(--wine)}
+.readings {display: grid; grid-template-columns: repeat(3, 1fr); margin: .65rem 0; padding: .6rem 0; border-block: 1px solid var(--line)}
+.readings div {display: flex; align-items: baseline; gap: .35rem; flex-wrap: wrap}
+.readings dt {font-size: .75rem; color: var(--muted)}
+.readings dd {margin: 0; font: 700 1rem 'Courier New', monospace}
+.note {line-height: 1.35}
+.cargo-row {display: grid; grid-template-columns: 1fr minmax(90px, auto); gap: .5rem; align-items: center; padding: .36rem 0; border-top: 1px solid var(--line)}
+.cargo-row strong, .cargo-position {display: block}
+.cargo-row button {padding-block: .18rem; min-height: 32px; font-size: .81rem}
+.handoff {border-top: 1px solid var(--line); padding-top: .65rem; display: flex; align-items: center; justify-content: space-between; gap: .6rem}
+#qualification {font-size: .84rem}
+.paperwork {margin-top: 1rem; align-items: start}
+.table-scroll {overflow: auto; max-height: 20rem}
+table {width: 100%; border-collapse: collapse; font: .82rem 'Courier New', monospace; text-align: left}
+th, td {padding: .5rem .25rem; border-bottom: 1px solid var(--line)}
+th {color: var(--wine); white-space: nowrap}
+.receipt > select {margin-inline-start: .35rem}
+#proof-summary {margin: .55rem 0; min-height: 1.16rem}
+#intake {display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; margin-top: .8rem; border-top: 1px solid var(--line); padding-top: .75rem}
+#intake label {display: block; font-size: .83rem; font-weight: 650}
+#intake input {display: block; width: 100%; min-height: 34px; margin-top: .23rem; padding: .35rem; background: #fff; border: 1px solid #b9ab9e; border-radius: 4px}
+.wide {grid-column: 1 / -1}
+#intake-result {font-weight: 650; min-height: 1.25rem}
+#intake-result[data-result='refused'] {color: #8a2039}
+#intake-result[data-result='accepted'] {color: #245b3a}
+@media (max-width: 740px) {
+  .workbench, .paperwork {grid-template-columns: minmax(0, 1fr)}
+  main, .mast-inner {padding-inline: .75rem}
+}
+@media (max-width: 390px) {
+  .meter {gap: .45rem}
+  .receipt > select {margin: .25rem 0; display: block; width: 100%}
+}

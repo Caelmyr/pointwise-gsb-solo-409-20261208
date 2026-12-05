@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#24192c">
+  <title>Return Lift</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/app.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="mast-inner">
+      <div><p class="eyebrow">Counterweight dispatch</p><h1>Return Lift</h1></div>
+      <div class="shift-files" aria-label="Shift files">
+        <button type="button" id="save">Save shift</button><button type="button" id="reopen">Reopen</button>
+        <button type="button" id="export-shift">Export log</button><button type="button" id="import-shift">Import log</button>
+        <input type="file" accept="application/json,.json" id="shift-file" hidden>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="ticket-bar">
+      <div><label for="ticket">Dispatch ticket</label><select id="ticket"><option value="down">Lower the stone</option><option value="up">Raise the glass</option></select></div>
+      <p id="ticket-target"></p>
+      <button type="button" id="restart">Restart ticket</button>
+    </div>
+    <p id="feedback" role="status" aria-live="polite">Shift ready.</p>
+    <div class="workbench">
+      <section class="shaft-panel" aria-labelledby="shaft-label">
+        <div class="section-header"><h2 id="shaft-label">Coupled shaft</h2><output id="brake-state"></output></div>
+        <div id="shaft" aria-label="Current cabin and platform positions"></div>
+        <div class="shaft-controls">
+          <button type="button" id="down">↓ A down</button><button type="button" id="brake">Release brake</button><button type="button" id="up">↑ A up</button>
+        </div>
+      </section>
+      <div class="right-stack">
+        <section class="panel power-panel" aria-labelledby="energy-label">
+          <h2 id="energy-label">Drive store</h2>
+          <div class="meter"><output id="stored"></output><div id="cells" aria-hidden="true"></div></div>
+          <dl class="readings"><div><dt>Generated</dt><dd id="generated"></dd></div><div><dt>Spent</dt><dd id="spent"></dd></div><div><dt>Spill</dt><dd id="spill"></dd></div></dl>
+          <p class="note">A stroke uses A direction × (A load − B load) + 1. Negative work charges the store up to six units.</p>
+        </section>
+        <section class="panel cargo-panel" aria-labelledby="cargo-label">
+          <div class="section-header"><h2 id="cargo-label">Cargo handoff</h2><output id="load-weights"></output></div>
+          <div id="cargo-list"></div>
+          <div class="handoff"><p id="qualification"></p><button type="button" class="primary" id="adopt">Adopt delivery</button></div>
+        </section>
+      </div>
+    </div>
+    <div class="paperwork">
+      <section class="panel" aria-labelledby="log-label">
+        <h2 id="log-label">Stroke log</h2>
+        <div class="table-scroll"><table><thead><tr><th>Step</th><th>Action</th><th>A / B</th><th>Work</th><th>Stored</th><th>Spill</th></tr></thead><tbody id="log"></tbody></table></div>
+      </section>
+      <section class="panel receipt" aria-labelledby="receipt-label">
+        <h2 id="receipt-label">Receiving desk</h2>
+        <label for="proof">Adopted delivery</label><select id="proof"></select>
+        <p id="proof-summary"></p>
+        <div class="receipt-files"><button type="button" id="receipt-png">Download PNG</button><button type="button" id="receipt-csv">Download CSV</button></div>
+        <form id="intake">
+          <label class="wide">Observed cargo IDs<input name="cargo" placeholder="stone" autocomplete="off"></label>
+          <label>Cabin A floor<input name="floorA" inputmode="numeric" autocomplete="off"></label>
+          <label>Cabin B floor<input name="floorB" inputmode="numeric" autocomplete="off"></label>
+          <label>Stored energy<input name="stored" inputmode="numeric" autocomplete="off"></label>
+          <label>Cumulative spill<input name="spill" inputmode="numeric" autocomplete="off"></label>
+          <button class="wide" type="submit">Check observation</button>
+          <output class="wide" id="intake-result" aria-live="polite"></output>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
