@@ -21,8 +21,9 @@
   </header>
   <main>
     <div class="ticket-bar">
-      <div><label for="ticket">Dispatch ticket</label><select id="ticket"><option value="down">Lower the stone</option><option value="up">Raise the glass</option></select></div>
+      <div><label for="ticket">Dispatch ticket</label><select id="ticket"><option value="down">Lower the stone</option><option value="hotdown">Lower the stone · 热闸下放 Hot-brake gate</option><option value="up">Raise the glass</option></select></div>
       <p id="ticket-target"></p>
+      <button type="button" id="enter-hot" class="hot-entry" data-testid="enter-hot-gate">进入「热闸下放」关 · Open Hot-brake gate</button>
       <button type="button" id="restart">Restart ticket</button>
     </div>
     <p id="feedback" role="status" aria-live="polite">Shift ready.</p>
@@ -46,6 +47,46 @@
           <div id="cargo-list"></div>
           <div class="handoff"><p id="qualification"></p><button type="button" class="primary" id="adopt">Adopt delivery</button></div>
         </section>
+        <section class="panel hot-panel" id="hot-panel" data-testid="hot-gate" aria-labelledby="hot-label" hidden>
+          <div class="section-header">
+            <h2 id="hot-label">热闸下放 · Hot-brake gate</h2>
+            <output id="hot-status" data-testid="hot-status"></output>
+          </div>
+          <div class="hot-gauges">
+            <div class="hot-gauge">
+              <div class="hot-gauge-head"><span>闸温 Brake heat（从 0 起）</span><output id="hot-heat" data-testid="hot-heat">0</output></div>
+              <div class="heat-bar" id="heat-bar" aria-hidden="true"><span id="heat-fill"></span><i class="heat-mark" title="Ordinary latch limit 4"></i></div>
+              <p class="hot-rule">每次行程把该次真实发出的能量全加到闸温，溢出的也算；普通驻闸只在闸温 ≤ 4 时可锁紧。</p>
+            </div>
+            <dl class="hot-chips">
+              <div><dt>备用闸片 Spare plate</dt><dd id="hot-plates" data-testid="hot-plates">1</dd></div>
+              <div><dt>已计拍 Counted beats</dt><dd id="hot-beats" data-testid="hot-beats">0</dd></div>
+              <div><dt>硬截止 Deadline</dt><dd id="hot-deadline-view">5</dd></div>
+            </dl>
+          </div>
+          <div class="hot-controls">
+            <button type="button" id="hot-wait" class="hot-wait" data-testid="hot-wait">
+              <span class="hot-btn-zh">等一拍通风 · 闸温 −2</span>
+              <span class="hot-btn-en">Wait one beat at A4 vent</span>
+            </button>
+            <button type="button" id="hot-plate-lock" class="hot-plate" data-testid="hot-plate-lock">
+              <span class="hot-btn-zh">牺牲唯一备用闸片 · 立即锁闸</span>
+              <span class="hot-btn-en">Sacrifice the spare plate &amp; lock now</span>
+            </button>
+          </div>
+          <p class="note" id="hot-latch-hint">普通驻闸仍用竖井区的「Latch brake / 驻闸」按钮；A4 通风等待只降温，不会顺便驻闸或卸货。闸未锁住时不能卸石箱。</p>
+          <fieldset class="dock-policy">
+            <legend>自动停靠策略 Auto-dock policy</legend>
+            <label class="policy-deadline">硬截止拍数 Hard deadline
+              <input id="hot-deadline" data-testid="hot-deadline" type="number" min="1" max="20" step="1" value="5" inputmode="numeric">
+            </label>
+            <label class="policy-check"><input type="checkbox" id="hot-keep-hard" data-testid="hot-keep-plate-hard"> 把「留备用闸片」设成硬条件 · Keep the spare plate (hard)</label>
+          </fieldset>
+          <div class="dock-quote" id="hot-quote" data-testid="dock-quote" aria-live="polite"></div>
+          <div class="dock-actions">
+            <button type="button" class="primary hot-auto" id="hot-auto" data-testid="hot-auto-dock">自动停靠 · Auto-dock（系统直接决定并执行方案）</button>
+          </div>
+        </section>
       </div>
     </div>
     <div class="paperwork">
@@ -64,6 +105,10 @@
           <label>Cabin B floor<input name="floorB" inputmode="numeric" autocomplete="off"></label>
           <label>Stored energy<input name="stored" inputmode="numeric" autocomplete="off"></label>
           <label>Cumulative spill<input name="spill" inputmode="numeric" autocomplete="off"></label>
+          <label class="wide plate-read">现场独立实读「允许实际耗备用片数」（0 或 1）
+            <input name="plates" id="intake-plates" data-testid="intake-plates" inputmode="numeric" autocomplete="off" placeholder="0 / 1 · 读不到请留空，等待补读">
+            <span class="field-hint">Receiving desk independent plate read. A ticket that really consumed a plate is refused on read 0 and accepted on read 1; a cooling-wait ticket reads 0. Blank means waiting for the read. A refusal never changes the real unloading or consumption.</span>
+          </label>
           <button class="wide" type="submit">Check observation</button>
           <output class="wide" id="intake-result" aria-live="polite"></output>
         </form>
